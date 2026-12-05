@@ -9,6 +9,7 @@ export class DayNight {
     this.hour = 6.6;          // começa logo após o amanhecer
     this.dayLength = 900;     // segundos reais por dia completo
     this.sunDir = new THREE.Vector3();
+    this.night = 0;           // 0 = dia, 1 = noite (usado nas luzes da cidade)
 
     // Céu visível + cópia para gerar o Environment Map (reflexos)
     this.sky = new Sky(); this.sky.scale.setScalar(1000); scene.add(this.sky);
@@ -51,6 +52,7 @@ export class DayNight {
     this.sunDir.set(Math.cos(a) * 0.9, Math.sin(a), 0.35).normalize();
     const elev = this.sunDir.y;
     const day = smooth(-0.08, 0.2, elev);
+    this.night = 1 - day;
     const horizon = (1 - smooth(0, 0.4, elev)) * smooth(-0.25, 0, elev); // dourado/laranja
 
     // Sky shader
